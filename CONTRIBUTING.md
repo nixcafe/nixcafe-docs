@@ -52,6 +52,11 @@ dependencies are installed once at the root. You can enter the Nix dev shell wit
 If you add or rename a page, update the sidebar in `vocs.config.ts` in the same
 change. Dead links are reported as warnings by `checkDeadlinks: 'warn'`.
 
+`bun test` also checks the writing style of every MDX page: no semicolons, en or em
+dashes, or curly quotes outside code, no marketing words, and no `<br/>` in Mermaid
+diagrams. Check facts against the source repository, and leave out counts of modules,
+options, or templates, which go stale.
+
 ## Commit Style
 
 Keep commits atomic. Use present tense and lowercase:

@@ -1,0 +1,207 @@
+/* Mermaid zoom, pan, and lightbox (see diagram-zoom.ts).
+   Colors come from Vocs theme tokens, which use light-dark(), so both schemes work.
+   No will-change on zoom targets: it would rasterize text once and blur it when scaled. */
+
+/* Toolbar */
+
+.nixcafe-diagram-toolbar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--vocs-border-color-primary);
+  border-radius: 9999px;
+  background: color-mix(
+    in srgb,
+    var(--vocs-background-color-surface) 82%,
+    transparent
+  );
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+  opacity: 0.6;
+  transition: opacity 150ms ease;
+}
+
+.nixcafe-diagram-toolbar svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nixcafe-diagram-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--vocs-text-color-secondary);
+  font: 500 0.75rem / 1 var(--vocs-font-family-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.nixcafe-diagram-toolbar .nixcafe-diagram-level {
+  min-width: 3.25rem;
+}
+
+.nixcafe-diagram-toolbar:focus-within {
+  opacity: 1;
+}
+
+.nixcafe-diagram-toolbar button:hover {
+  background: var(--vocs-background-color-surfaceTint);
+  color: var(--vocs-text-color-heading);
+}
+
+.nixcafe-diagram-toolbar button:focus-visible {
+  outline: 2px solid var(--vocs-color-accent);
+  outline-offset: 1px;
+}
+
+/* The lightbox toolbar is always visible. */
+.nixcafe-diagram-lightbox-panel > .nixcafe-diagram-toolbar {
+  top: 0.75rem;
+  right: 0.75rem;
+  opacity: 1;
+}
+
+/* Divider before the expand/fit button and spacing before close. */
+.nixcafe-diagram-toolbar button[data-action="expand"],
+.nixcafe-diagram-toolbar button[data-action="fit"],
+.nixcafe-diagram-toolbar button[data-action="close"] {
+  margin-left: 0.25rem;
+  position: relative;
+}
+
+.nixcafe-diagram-toolbar button[data-action="expand"]::before,
+.nixcafe-diagram-toolbar button[data-action="fit"]::before {
+  content: "";
+  position: absolute;
+  left: -0.1875rem;
+  top: 25%;
+  height: 50%;
+  border-left: 1px solid var(--vocs-border-color-primary);
+}
+
+/* Inline diagrams */
+
+.ondine-diagram[data-diagram-zoom=""] {
+  position: relative;
+  overflow: hidden;
+  padding: 2.75rem 0.75rem 1rem;
+  border: 1px solid var(--vocs-border-color-secondary);
+  border-radius: 0.5rem;
+  background: var(--vocs-background-color-surfaceMuted);
+}
+
+@media (min-width: 768px) {
+  /* Bleed the frame into the gutter so the diagram keeps the full content width. */
+  .ondine-diagram[data-diagram-zoom=""] {
+    margin-inline: -0.75rem;
+  }
+}
+
+.ondine-diagram[data-diagram-zoom=""].is-zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+
+.ondine-diagram[data-diagram-zoom].is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.ondine-diagram:hover > .nixcafe-diagram-toolbar {
+  opacity: 1;
+}
+
+/* Lightbox */
+
+.nixcafe-diagram-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.nixcafe-diagram-lightbox.is-open {
+  opacity: 1;
+}
+
+.nixcafe-diagram-lightbox-panel {
+  position: relative;
+  width: 95vw;
+  height: 90vh;
+  overflow: hidden;
+  border: 1px solid var(--vocs-border-color-primary);
+  border-radius: 0.75rem;
+  background: var(--vocs-background-color-primary);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.5);
+}
+
+.nixcafe-diagram-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.nixcafe-diagram-canvas > svg {
+  display: block;
+}
+
+.nixcafe-diagram-hint {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.75rem;
+  margin: 0;
+  color: var(--vocs-text-color-muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.ondine-diagram.nixcafe-diagram-stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+@media (hover: none) {
+  .nixcafe-diagram-toolbar {
+    opacity: 1;
+  }
+
+  .nixcafe-diagram-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nixcafe-diagram-lightbox {
+    transition: none;
+  }
+}

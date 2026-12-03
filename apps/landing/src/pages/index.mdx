@@ -1,8 +1,10 @@
 ---
 title: nixcafe
-description: Nix flake and NixOS tools, modules, and project templates
+description: Nix flake tools, NixOS modules, and project templates
 layout: blank
 ---
+
+{/* Keep text inside JSX tags on one line. MDX wraps multi-line text in <p>, which breaks hydration inside <p> and <span>. */}
 
 <nav className="nav">
   <a className="nav-logo" href="/">nixcafe</a>
@@ -13,15 +15,12 @@ layout: blank
 
 <div className="hero">
   <h1>nixcafe</h1>
-  <p>
-    Tools and templates for Nix flakes and NixOS configurations.
-    Start with a small config and add what you need.
-  </p>
+  <p>A Nix flake framework, NixOS, nix-darwin, and Home Manager modules built on it, and flake templates for projects and machine configurations that use both.</p>
   <div className="hero-tags">
     <span>flakes</span>
-    <span>auto-discovery</span>
     <span>NixOS</span>
-    <span>home-manager</span>
+    <span>nix-darwin</span>
+    <span>Home Manager</span>
   </div>
 </div>
 
@@ -30,31 +29,19 @@ layout: blank
   <div className="projects">
     <a className="project-card" href="https://purr.nixcafe.org">
       <span className="project-name">purr</span>
-      <span className="project-desc">
-        Flake framework that discovers modules, packages, shells, systems, and homes
-        from directory conventions
-      </span>
-      <span className="project-arrow">&rarr;</span>
+      <span className="project-desc">Flake framework that builds outputs from your directory layout. Modules, packages, shells, hosts, and homes become flake outputs, with mkFlake or flake-parts. <code className="project-cmd">nix flake init -t github:nixcafe/purr</code></span>
+      <span className="project-arrow">→</span>
     </a>
     <a className="project-card" href="https://cattery.nixcafe.org">
       <span className="project-name">cattery</span>
-      <span className="project-desc">
-        NixOS, nix-darwin, and home-manager modules grouped into rooms. Enable a room
-        to get a working desktop or server.
-        <code className="project-cmd">cattery.room.desktop.dev.enable = true;</code>
-      </span>
-      <span className="project-arrow">&rarr;</span>
+      <span className="project-desc">NixOS, nix-darwin, and Home Manager modules under one namespace. Rooms turn on a desktop, server, or Mac setup, and every module can be changed on its own. <code className="project-cmd">cattery.room.desktop.dev.enable = true</code></span>
+      <span className="project-arrow">→</span>
     </a>
     <a className="project-card" href="https://templates.nixcafe.org">
       <span className="project-name">templates</span>
-      <span className="project-desc">
-        Nix flake templates for development environments, NixOS configurations, and
-        secrets. 13 templates.
-        <code className="project-cmd">nix flake init -t beans#node</code>
-      </span>
-      <span className="project-arrow">&rarr;</span>
+      <span className="project-desc">Flake templates for language dev shells, NixOS and nix-darwin configurations, Colmena deployments, and an age secrets repository. <code className="project-cmd">nix flake init -t github:nixcafe/develop-templates#rust</code></span>
+      <span className="project-arrow">→</span>
     </a>
-
   </div>
 </div>
 
