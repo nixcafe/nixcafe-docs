@@ -16,5 +16,10 @@
     inputs.purr.lib.mkFlake {
       inherit inputs;
       src = ./develop;
+      outputsBuilder =
+        { pkgs, ... }:
+        {
+          formatter = pkgs.nixfmt-tree;
+        };
     };
 }

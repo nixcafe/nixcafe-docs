@@ -6,7 +6,7 @@ export default defineConfig({
     title: 'templates',
     baseUrl: 'https://templates.nixcafe.org',
   }),
-  description: 'templates - Nix flake templates for reproducible development environments',
+  description: 'Nix flake templates for development shells, system configurations, and secrets',
   renderStrategy: 'full-static',
   checkDeadlinks: 'warn',
   head: () => ({
@@ -34,7 +34,8 @@ export default defineConfig({
             {
               '@type': 'SoftwareSourceCode',
               name: 'templates',
-              description: 'Nix flake templates for reproducible development environments',
+              description:
+                'Nix flake templates for development shells, system configurations, and secrets',
               url: 'https://templates.nixcafe.org',
               codeRepository: 'https://github.com/nixcafe/develop-templates',
               programmingLanguage: 'Nix',
@@ -45,7 +46,7 @@ export default defineConfig({
               '@type': 'WebSite',
               name: 'templates',
               url: 'https://templates.nixcafe.org',
-              description: 'templates - Nix flake templates documentation',
+              description: 'develop-templates documentation',
             },
           ],
         },
@@ -62,7 +63,7 @@ export default defineConfig({
       collapsed: false,
       items: [
         { text: 'Quick Start', link: '/quick-start' },
-        { text: 'Available Templates', link: '/templates' },
+        { text: 'Templates', link: '/templates' },
         { text: 'Contributing', link: '/contributing' },
       ],
     },

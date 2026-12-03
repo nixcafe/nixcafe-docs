@@ -6,7 +6,8 @@ export default defineConfig({
     title: 'cattery',
     baseUrl: 'https://cattery.nixcafe.org',
   }),
-  description: 'cattery: NixOS, nix-darwin, and home-manager modules organized as room profiles',
+  description:
+    'NixOS, nix-darwin, and Home Manager modules under one cattery namespace, grouped into rooms',
   renderStrategy: 'full-static',
   checkDeadlinks: 'warn',
   head: () => ({
@@ -34,7 +35,7 @@ export default defineConfig({
             {
               '@type': 'SoftwareSourceCode',
               name: 'cattery',
-              description: 'NixOS, nix-darwin, and home-manager modules organized as room profiles',
+              description: 'NixOS, nix-darwin, and Home Manager modules grouped into rooms',
               url: 'https://cattery.nixcafe.org',
               codeRepository: 'https://github.com/nixcafe/cattery-modules',
               programmingLanguage: 'Nix',
@@ -64,7 +65,7 @@ export default defineConfig({
         { text: 'Quick Start', link: '/quick-start' },
         { text: 'Rooms', link: '/rooms' },
         { text: 'Modules', link: '/modules' },
-        { text: 'Secrets & agenix', link: '/secrets' },
+        { text: 'Secrets', link: '/secrets' },
         { text: 'Impermanence', link: '/impermanence' },
       ],
     },

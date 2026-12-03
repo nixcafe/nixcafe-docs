@@ -7,7 +7,7 @@ export default defineConfig({
     baseUrl: 'https://nixcafe.org',
   }),
   accentColor: '#888888',
-  description: 'nixcafe - Nix flake and NixOS tools, modules, and project templates',
+  description: 'Nix flake tools, NixOS modules, and project templates',
   renderStrategy: 'full-static',
   checkDeadlinks: 'warn',
   head: () => ({

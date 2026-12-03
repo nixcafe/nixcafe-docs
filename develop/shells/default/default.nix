@@ -28,7 +28,7 @@ let
         enable = true;
         name = "bun test";
         entry = "bun test";
-        files = "\\.(ts|tsx)$";
+        files = "\\.(ts|tsx|mdx)$";
         pass_filenames = false;
       };
     };

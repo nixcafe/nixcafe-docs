@@ -270,7 +270,7 @@ h3 {
   gap: 1.25rem;
 }
 
-.footer-links a {
+.footer .footer-links a {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.75rem;
   color: var(--text-faint);
@@ -278,6 +278,6 @@ h3 {
   transition: color 0.15s ease;
 }
 
-.footer-links a:hover {
+.footer .footer-links a:hover {
   color: var(--text-dull);
 }
